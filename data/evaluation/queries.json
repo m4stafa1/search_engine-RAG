@@ -1,0 +1,14 @@
+[
+  {
+    "query": "inverted index postings",
+    "relevant_doc_ids": []
+  },
+  {
+    "query": "tolerant retrieval edit distance",
+    "relevant_doc_ids": []
+  },
+  {
+    "query": "tf-idf cosine similarity",
+    "relevant_doc_ids": []
+  }
+]
