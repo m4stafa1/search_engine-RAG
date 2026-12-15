@@ -31,7 +31,7 @@ To enable LLM answer generation in **RAG Q&A** (optional):
 | **Ranked Retrieval** | **Okapi BM25** | Additional Feature | `src/ranking/scoring.py` |
 | **Evaluation** | Precision@K, Recall@K, F1, MAP, MRR | Lecture 1 | `src/evaluation/metrics.py`, `src/evaluation/benchmark.py` |
 
-### Part 2: Bonus Hybrid RAG System
+### Part 2:  Hybrid RAG System
 | Component | Technique | Implementation |
 |---|---|---|
 | **Chunking** | Configurable overlapping character chunks preserving `source`, `page`, and `chunk_id` | `src/rag/chunking.py` |
