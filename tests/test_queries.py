@@ -44,3 +44,11 @@ def test_tolerant_retrieval():
     s_terms, s_docs = soundex_search("Herman", idx)
     assert set(s_terms) == {"herman", "hermann"}
     assert set(s_docs) == {"d1", "d2"}
+
+
+def test_malformed_boolean_queries_return_empty():
+    idx = _build_test_index()
+    assert boolean_search("Stanford AND (", idx) == []
+    assert boolean_search(")", idx) == []
+    assert boolean_search("AND", idx) == []
+    assert boolean_search("NOT", idx) == []

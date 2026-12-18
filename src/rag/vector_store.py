@@ -1,5 +1,6 @@
 from pathlib import Path
 import chromadb
+from chromadb.config import Settings
 from sentence_transformers import SentenceTransformer
 
 
@@ -11,7 +12,10 @@ class ChromaVectorStore:
         self.collection_name = collection_name
         self.model_name = model_name
         self._model = None
-        self.client = chromadb.PersistentClient(path=str(self.persist_dir))
+        self.client = chromadb.PersistentClient(
+            path=str(self.persist_dir),
+            settings=Settings(anonymized_telemetry=False),
+        )
         self.collection = self.client.get_or_create_collection(
             name=self.collection_name,
             metadata={"hnsw:space": "cosine"},

@@ -39,6 +39,22 @@ To enable LLM answer generation in **RAG Q&A** (optional):
 | **Hybrid Retrieval** | Independent chunk-level **BM25** + **Semantic** search fused via **Reciprocal Rank Fusion (RRF)** | `src/rag/hybrid.py` |
 | **Answer Generation** | Context-only LLM prompt with `[n]` source & page citations + extractive fallback | `src/rag/generator.py` |
 
+## Interface
+
+The app ships with the **NEXUS IR & RAG Studio** dark theme (`.streamlit/config.toml` + custom CSS in `app.py`) with five tabs: **Search · IR** (Boolean, phrase, wildcard, fuzzy and ranked modes with highlighted snippets, score bars and term contributions), **RAG Q&A**, **Documents**, **Index Inspector** and **Evaluation**. Results persist across reruns, and uploads automatically rebuild the indexes.
+
+A bilingual Arabic/English walkthrough of the whole project is available in [`docs/IR_RAG_Project_Guide_AR_EN.pdf`](docs/IR_RAG_Project_Guide_AR_EN.pdf).
+
+## Evaluation
+
+Labeled queries and page-level ground truth live in `data/evaluation/queries.json`. Run the benchmark with:
+
+```powershell
+python -c "import config; from src.ingestion.loaders import load_directory; from src.indexing.inverted_index import InvertedIndex; from src.evaluation.benchmark import run_benchmark; idx = InvertedIndex(); idx.build(load_directory(config.DOCUMENTS_DIR)); print(run_benchmark(idx, config.EVAL_QUERIES_PATH)['summary'])"
+```
+
+The same benchmark is available in the **Evaluation** tab of the app.
+
 ## Running Tests
 
 ```powershell

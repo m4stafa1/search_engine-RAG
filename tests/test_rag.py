@@ -35,3 +35,10 @@ def test_rag_fallback_and_citations(monkeypatch):
     assert "extractive fallback" in answer.lower()
     assert citations[0]["source"] == "notes.pdf"
     assert citations[0]["page"] == 2
+
+
+def test_chunking_clamps_overlap_below_chunk_size():
+    records = [{"doc_id": "d", "source": "d.txt", "page": 1, "text": "x" * 250}]
+    chunks = chunk_records(records, chunk_size=100, overlap=500)
+    assert all(0 < len(c["text"]) <= 100 for c in chunks)
+    assert len(chunks) <= 200

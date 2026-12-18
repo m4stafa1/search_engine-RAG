@@ -3,6 +3,8 @@ def chunk_records(records: list[dict], chunk_size: int = 600, overlap: int = 120
     Split page-level document records into overlapping chunks while preserving
     document name (source), page number, and unique chunk_id.
     """
+    chunk_size = max(1, int(chunk_size))
+    overlap = max(0, min(int(overlap), chunk_size - 1))
     chunks = []
     for rec in records:
         text = rec["text"]

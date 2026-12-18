@@ -1,5 +1,8 @@
 from pathlib import Path
-import fitz  # PyMuPDF
+try:
+    import pymupdf as fitz
+except ImportError:  # older PyMuPDF releases
+    import fitz
 from docx import Document
 from bs4 import BeautifulSoup
 
@@ -81,5 +84,8 @@ def load_directory(directory: Path) -> list[dict]:
         return records
     for path in sorted(directory.iterdir()):
         if path.is_file() and path.suffix.lower() in SUPPORTED_EXTENSIONS:
-            records.extend(load_document(path))
+            try:
+                records.extend(load_document(path))
+            except Exception as exc:
+                print(f"[loaders] Skipping unreadable file {path.name}: {exc}")
     return records

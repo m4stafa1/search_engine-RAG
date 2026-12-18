@@ -1,14 +1,46 @@
 [
   {
-    "query": "inverted index postings",
-    "relevant_doc_ids": []
+    "query": "inverted index postings dictionary",
+    "relevant_doc_ids": [
+      "IR_lecture2-inverted index.pdf#p6",
+      "IR_lecture2-inverted index.pdf#p7",
+      "IR_lecture2-inverted index.pdf#p11"
+    ]
   },
   {
-    "query": "tolerant retrieval edit distance",
-    "relevant_doc_ids": []
+    "query": "boolean query AND OR merge postings",
+    "relevant_doc_ids": [
+      "IR_lecture2-inverted index.pdf#p14",
+      "IR_lecture2-inverted index.pdf#p15",
+      "IR_lecture2-inverted index.pdf#p16",
+      "IR_lecture2-inverted index.pdf#p17",
+      "IR_lecture2-inverted index.pdf#p18"
+    ]
   },
   {
-    "query": "tf-idf cosine similarity",
-    "relevant_doc_ids": []
+    "query": "query optimization increasing document frequency",
+    "relevant_doc_ids": [
+      "IR_lecture2-inverted index.pdf#p19",
+      "IR_lecture2-inverted index.pdf#p20",
+      "IR_lecture2-inverted index.pdf#p21",
+      "IR_lecture2-inverted index.pdf#p22"
+    ]
+  },
+  {
+    "query": "what is information retrieval relevance precision",
+    "relevant_doc_ids": [
+      "IR_lecture 1.pdf#p6",
+      "IR_lecture 1.pdf#p15",
+      "IR_lecture 1.pdf#p25"
+    ]
+  },
+  {
+    "query": "term-document incidence matrix boolean retrieval",
+    "relevant_doc_ids": [
+      "IR_lecture 1.pdf#p20",
+      "IR_lecture 1.pdf#p21",
+      "IR_lecture 1.pdf#p22",
+      "IR_lecture 1.pdf#p24"
+    ]
   }
 ]

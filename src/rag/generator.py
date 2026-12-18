@@ -63,7 +63,18 @@ def generate_rag_answer(question: str, retrieved_chunks: list[dict]) -> tuple[st
         )
         return response.choices[0].message.content, citations
     except Exception as exc:
+        err = str(exc)
+        if "insufficient_quota" in err or "429" in err or "credit" in err.lower():
+            reason = "API quota exceeded"
+        elif "api_key" in err.lower() or "401" in err:
+            reason = "invalid API key"
+        elif "connect" in err.lower() or "timeout" in err.lower():
+            reason = "connection error"
+        else:
+            reason = type(exc).__name__
         return (
-            f"LLM generation failed ({exc}). Showing retrieved evidence passages instead:\n\n{context}",
+            f"LLM generation is unavailable ({reason}). "
+            "Showing the top retrieved evidence passages (extractive fallback):\n\n"
+            f"{context}",
             citations,
         )

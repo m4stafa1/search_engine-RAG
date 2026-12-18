@@ -119,26 +119,35 @@ def boolean_search(query: str, index) -> list[str]:
 
     # General RPN evaluation
     rpn = _to_rpn(tokens)
+    if any(t == "(" or t == ")" for t in rpn):
+        return []  # unbalanced parentheses
     stack: list[list[int]] = []
     total_docs = len(index.id_to_doc)
 
     for tok in rpn:
-        if tok == "AND":
+        if tok in {"AND", "OR"}:
+            if len(stack) < 2:
+                return []
             b, a = stack.pop(), stack.pop()
-            stack.append(intersect_postings(a, b))
-        elif tok == "OR":
-            b, a = stack.pop(), stack.pop()
-            stack.append(union_postings(a, b))
+            stack.append(
+                intersect_postings(a, b) if tok == "AND" else union_postings(a, b)
+            )
         elif tok == "NOT":
-            a = stack.pop()
-            stack.append(complement_postings(a, total_docs))
+            if not stack:
+                return []
+            stack.append(complement_postings(stack.pop(), total_docs))
         else:
             proc = preprocess(tok)
             if not proc:
                 stack.append([])
             else:
-                p = [d for d, _ in index.get_postings(proc[0])]
-                stack.append(p)
+                postings = [[d for d, _ in index.get_postings(t)] for t in proc]
+                result = postings[0]
+                for p in postings[1:]:
+                    result = intersect_postings(result, p)
+                stack.append(result)
 
-    result_ids = stack[0] if stack else []
+    if len(stack) != 1:
+        return []
+    result_ids = stack[0]
     return [index.id_to_doc[d] for d in result_ids]
