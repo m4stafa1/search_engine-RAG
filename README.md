@@ -19,17 +19,20 @@ To enable LLM answer generation in **RAG Q&A** (optional):
 
 ## Algorithms & Where They Are Implemented
 
+
 ### Part 1: Classical Information Retrieval (No LLM)
-| Topic | Algorithm / Technique |  Implementation |
-|---|---|---|---|
-| **Ingestion** | Page-aware PDF, DOCX, HTML, TXT extraction |  `src/ingestion/loaders.py` |
+
+| Topic | Algorithm / Technique | Implementation |
+|:---|:---|:---|
+| **Ingestion** | Page-aware PDF, DOCX, HTML, and TXT extraction | `src/ingestion/loaders.py` |
 | **Text Preprocessing** | Lowercasing, accent normalization, regex tokenization, stop-word removal, **Porter Stemmer** | `src/preprocessing/text.py` |
-| **Inverted Index** | Sorted `(term, docID)` construction, dictionary `df`, sorted postings `(docID, tf)`, $\sqrt{L}$ **skip pointers**, **positional index**, pickle persistence |  `src/indexing/inverted_index.py` |
-| **Boolean & Phrase** | Shunting-yard parser (`AND`, `OR`, `NOT`, `()`), `df`-ordered `AND` optimization, skip-pointer merge, positional phrase verification |  `src/query_processing/boolean.py`, `src/query_processing/phrase.py` |
-| **Tolerant Retrieval** | **Permuterm Index** (`*` wildcards), **Levenshtein Edit Distance** (DP) + **3-gram Jaccard** filtering, **Soundex** (phonetic) | | `src/query_processing/tolerant.py` |
-| **Ranked Retrieval** | **Vector Space Model** (`lnc.ltc` TF-IDF + L2 cosine similarity + Top-$K$ heap) |  `src/ranking/scoring.py` |
-| **Ranked Retrieval** | **Okapi BM25** | Additional Feature | `src/ranking/scoring.py` |
+| **Inverted Index** | Sorted `(term, docID)` construction, document frequency (`df`), sorted postings `(docID, tf)`, √L skip pointers, positional index, pickle persistence | `src/indexing/inverted_index.py` |
+| **Boolean & Phrase Queries** | Shunting-yard parser (`AND`, `OR`, `NOT`, `()`), `df`-ordered AND optimization, skip-pointer merge, positional phrase verification | `src/query_processing/boolean.py`, `src/query_processing/phrase.py` |
+| **Tolerant Retrieval** | Permuterm Index (`*` wildcards), Levenshtein Edit Distance (DP), 3-gram Jaccard filtering, Soundex (phonetic matching) | `src/query_processing/tolerant.py` |
+| **Ranked Retrieval** | Vector Space Model (`lnc.ltc` TF-IDF), L2 normalization, cosine similarity, Top-K heap | `src/ranking/scoring.py` |
+| **Ranked Retrieval** | Okapi BM25 | `src/ranking/scoring.py` |
 | **Evaluation** | Precision@K, Recall@K, F1, MAP, MRR | `src/evaluation/metrics.py`, `src/evaluation/benchmark.py` |
+
 
 ### Part 2:  Hybrid RAG System
 | Component | Technique | Implementation |
